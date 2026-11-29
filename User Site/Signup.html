@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="file" id="imageUpload" accept="image/*">
+    <!-- <button  onclick="uploadimage()" id="btn"> upload image</button> -->
+    <b id="loading" style="display: none;">Loading.....</b>
+
+    <input type="email" placeholder="Enter Email Address" id="email">
+    <input type="text" placeholder="Enter Password" id="password">
+    <input type="text" placeholder="Enter name " id="name">
+    <select name="" id="courseList" style="display: none;">
+        <option value="" disabled selected>Select Course</option>   
+    </select>
+
+    <button id="signup">SignUp</button>
+    <a href="./login.html">Already Account</a>
+    
+
+
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+
+    <script>
+     const firebaseConfig = {
+  apiKey: "AIzaSyAoavDG1cmuOGHlQg5ncBBviksMKxUUims",
+  authDomain: "quiz-app-eea9e.firebaseapp.com",
+  databaseURL: "https://quiz-app-eea9e-default-rtdb.firebaseio.com",
+  projectId: "quiz-app-eea9e",
+  storageBucket: "quiz-app-eea9e.firebasestorage.app",
+  messagingSenderId: "612785486025",
+  appId: "1:612785486025:web:05883b4c280103c26b3518"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="signUp.js"></script>
+</body>
+</html>

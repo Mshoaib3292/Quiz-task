@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your quizzes</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #1d2b35;
+            --muted: #687782;
+            --accent: #286b61;
+            --accent-dark: #1d5149;
+            --line: #e2e8e5;
+            --paper: #ffffff;
+            --background: #f3f5f2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: var(--background);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .quiz-page {
+            width: min(100% - 40px, 1040px);
+            margin: 0 auto;
+            padding: 72px 0 88px;
+        }
+
+        .page-heading {
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 650;
+            letter-spacing: -0.045em;
+            line-height: 1.12;
+        }
+
+        .page-description {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        #quizList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            display: flex;
+            min-height: 156px;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: var(--paper);
+            box-shadow: 0 2px 6px rgba(29, 43, 53, 0.035);
+            transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #b7cec8;
+            box-shadow: 0 10px 24px rgba(29, 43, 53, 0.08);
+        }
+
+        .card-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .card-title {
+            margin: 8px 0 18px;
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .card button {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            gap: 10px;
+            padding: 0 15px;
+            border: 0;
+            border-radius: 7px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 160ms ease;
+        }
+
+        .card button:hover {
+            background: var(--accent-dark);
+        }
+
+        .card button:focus-visible {
+            outline: 3px solid rgba(40, 107, 97, 0.28);
+            outline-offset: 3px;
+        }
+
+        .card button span {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-page {
+                width: min(100% - 32px, 1040px);
+                padding: 48px 0 64px;
+            }
+
+            .page-heading {
+                margin-bottom: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="quiz-page">
+        <header class="page-heading">
+            <p class="eyebrow">Learning portal</p>
+            <h1>Your quizzes</h1>
+            <p class="page-description">Choose a quiz below when you're ready to begin.</p>
+        </header>
+        <section id="quizList" aria-label="Available quizzes"></section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+
+    <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyAoavDG1cmuOGHlQg5ncBBviksMKxUUims",
+  authDomain: "quiz-app-eea9e.firebaseapp.com",
+  databaseURL: "https://quiz-app-eea9e-default-rtdb.firebaseio.com",
+  projectId: "quiz-app-eea9e",
+  storageBucket: "quiz-app-eea9e.firebasestorage.app",
+  messagingSenderId: "612785486025",
+  appId: "1:612785486025:web:05883b4c280103c26b3518"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    </script> 
+
+<script src="QuizView.js">
+
+</script>
+
+</body>
+</html>
+
+
+
+
+ 
